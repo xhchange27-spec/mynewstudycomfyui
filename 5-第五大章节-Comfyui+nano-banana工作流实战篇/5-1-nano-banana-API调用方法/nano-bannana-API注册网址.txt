@@ -1,0 +1,7 @@
+国外的 https://openrouter.ai/
+
+国内的 https://api.afugpt.cn/register?aff=QFNN
+
+国内网址API调用输入在api_url      https://api.afugpt.cn/v1/chat/completions
+
+

@@ -1,0 +1,15 @@
+lora地址：
+https://www.liblib.art/modelinfo/3b26b87e133e4daea8741b5b978de961?from=feed&versionUuid=388ff52decdc4747856a1d1f8f6305d8&rankExpId=RVIyX0wyI0VHMTEjRTM3X0wzI0VHMjUjRTM4
+
+男性提示词
+
+CG,an extremely handsome young man wearing black robe,using magic power,(casting glowing Chinese magic spell:0.7),(glowing green Chinese texts:0.8),VFX,(glowing energy fluid:0.8),special effects,(glowing energy effects:0.8),(glowing green magic effects:0.8),dynamic movements,highly detailed,32K UHD,best quality,masterpiece,close-up,upper_body,game cg,Cinematic Lighting,reality,realistic,boy,
+
+
+
+女性提示词
+CG,Low-angle shot (camera angles up from below), dynamic perspective, a stunningly beautiful woman in a deep crimson ancient-style robe embroidered with dark golden cloud patterns, her sleeves gently billowing in the night breeze; casting green magic by a lake shrouded in silvery mist, a bright orb like a piece of emerald glows in her palm, and the green energy ribbons swirling around her wriggle like living creatures, sparking tiny electric light effects; the scene is filled with a mysterious and ethereal Xianxia charm, cinematic HDR lighting with moonlight filtering through forest gaps, 8k ultra-high definition, fabric textures and magic particle details vividly sharp, motion blur subtly enhancing the sharp dynamism of her movements, hyper-realistic style.
+
+女性特写提示词
+
+CG,Close-up shot (focusing on the face and hands), a tension-filled perspective, a stunningly beautiful woman with a look of concentration and cold elegance in her eyes and brows, wearing a deep crimson ancient-style robe embroidered with dark golden cloud patterns (the weave of the fabric and dark golden embroidery threads are exquisitely visible in the light); casting green magic by a lake shrouded in silvery mist, a bright orb like a piece of emerald with tiny streams of light dancing at its edges glows in her right palm, and the green energy ribbons swirling around her wind sinuously like spirit snakes over her arms and fingertips, constantly sparking diamond-like electric light effects; the scene is filled with a mysterious and ethereal Xianxia charm, cinematic HDR lighting outlines her silhouette and the luster of the magic (moonlight filters through forest gaps, light spots like broken silver fall on her hair tips and robe hem), 8k ultra-high definition, the subtle patterns on the silk robe, the crystalline texture of the palm orb, and the fluid details of the energy ribbons are all vividly sharp, motion blur precisely enhances the sharpness and agility as the magic flows, hyper-realistic style.
