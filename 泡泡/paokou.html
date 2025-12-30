@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+	<title>Document</title>
+	<!--
+	x ~ y : Math.round(Math.random()*(y-x) + x)
+	0 ~ x : Math.round(Math.random()*x)
+	1 ~ x : Math.ceil(Math.random()*x)||1
+	0 ~ x-1 : Math.floor(Math.random()*x)
+	-->
+	<style>
+	body{overflow: hidden;}
+	#box{width:50px;height:120px;background:red;position:absolute;bottom:0px;left:50%;transform-origin:bottom;background:url('./dapao.png') no-repeat;}
+	.bull,.bull2{width:30px;height:30px;background:black;border-radius:15px;position:absolute;bottom:0px;left:50%;}
+	</style>
+</head>
+<body>
+	<div id="box"></div>
+	<div class="bull2" id="bull" style="visibility:hidden;"></div>
+</body>
+
+<script>
+	var x=0;
+	var y=0;
+	var box = document.getElementById('box');
+	var bull = document.getElementById('bull');
+	var bx = box.offsetLeft;
+	var by = box.offsetTop;
+	var iniL = bull.offsetLeft;
+	var iniT = bull.offsetTop;
+	var sheight = document.documentElement.clientHeight || window.innerHeight;
+	var swidth = document.documentElement.clientWidth || window.innerWidth;
+	var r=130;
+	var speed = 10;
+	//右侧角度
+	var rightangle = Math.atan(sheight/(swidth-box.offsetLeft));
+	//左侧角度
+	var leftangle = Math.atan(sheight/box.offsetLeft);
+	document.onmousemove=function(ev){
+		var oev = ev || event;
+		var x = oev.clientX;
+		var y = oev.clientY;
+		var jx = Math.abs(bx-x);
+		var jy = Math.abs(by-y);
+		var angle = 90-Math.atan(jy/jx)*(180/Math.PI);
+		//重新设置角度
+		if(x>bx){
+			box.style.transform = 'rotate('+(Math.round(angle))+'deg)';
+		}
+		if(x<bx){
+			box.style.transform = 'rotate('+(-Math.round(angle))+'deg)';
+		}
+		//创建炮弹
+		document.onclick=function(ev){
+			var oev = ev || event;
+			var bull = document.createElement('div');
+			document.body.appendChild(bull);
+			bull.className = 'bull';
+			if(oev.clientX>box.offsetLeft+box.offsetWidth){
+				var cleft = Math.cos(Math.atan(jy/jx))*r;
+				var ctop =  Math.sin(Math.atan(jy/jx))*-r;
+			}
+			if(oev.clientX<box.offsetLeft+box.offsetWidth){
+				var cleft = Math.cos(Math.atan(jy/jx))*-r;
+				var ctop =  Math.sin(Math.atan(jy/jx))*-r;
+			}
+			bull.style.left = parseInt(iniL+cleft)+'px';
+			bull.style.top = parseInt(iniT+ctop)+'px';
+
+
+			//计算子弹飞行
+			if(Math.atan(jy/jx)>rightangle){   //如果在对角线夹角度数以上  以高度为准，高度为屏幕高度
+				var road = parseInt(Math.sqrt(sheight*sheight+(oev.clientX-box.offsetLeft)*(oev.clientX-box.offsetLeft)));
+				run(oev,road,bull);
+			}else{                             //如果在对角线夹角度数以下  以宽度为准，宽度为屏幕宽度减去炮口距离左边距离
+				var road = parseInt(Math.sqrt((sheight-oev.clientY)*(sheight-oev.clientY)+(oev.clientX-box.offsetLeft)*(oev.clientX-box.offsetLeft)));
+				run(oev,road,bull);
+			}
+
+		}
+}
+
+
+	//计算路径函数
+	function run(oev,road,obj){
+		obj.timer = setInterval(function(){
+			x= speed*(oev.clientX-box.offsetLeft)/road;
+			y= speed*(oev.clientY-box.offsetTop)/road;
+			obj.style.left = obj.offsetLeft+x+'px';
+			obj.style.top = obj.offsetTop+y+'px';
+			console.log(obj.offsetLeft);
+			if(obj.offsetTop<=0 || obj.offsetLeft<=0 || obj.offsetLeft>=swidth){ //触碰到顶部或者左右边框时候关闭定时器
+				clearInterval(obj.timer);
+				obj.parentNode.removeChild(obj);
+			}
+			},10);
+	}
+
+
+
+	//生成小怪物
+	function Monster(){
+		this.num = 0;
+		this.m;
+		var _this = this;
+		
+		this.createMonster=function(){
+			this.timer = setInterval(function(){
+				if(_this.num>1){
+					clearInterval(_this.timer);
+				}else{
+					_this.num++;
+					_this.m = document.createElement('div');
+					document.body.appendChild(_this.m);
+					_this.m.style.cssText="position:absolute;top:0px;left:0px;background:green;width:50px;height:50px;";
+					var suiji = Math.round(Math.random()*swidth);
+					_this.m.style.left = suiji+'px';
+					_this.move(_this.m,suiji);
+				}
+			},100);
+		}
+
+		this.move=function(obj,weizhi){
+			this.x=0;
+			this.y=0;
+			this.obj = obj;
+			this.addr = weizhi;
+			setInterval(function(){
+				_this.y++;
+				_this.x = 50*Math.sin(_this.y*Math.PI/180);
+				_this.obj.style.top = _this.y+'px';
+				_this.obj.style.left =_this.addr+_this.x+'px';
+				console.log(_this.x);
+			},30);
+		}
+
+
+	}
+
+	new Monster().createMonster();
+</script>
+</html>
